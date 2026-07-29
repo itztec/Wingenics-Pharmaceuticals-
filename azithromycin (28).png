@@ -1,0 +1,15 @@
+# Wingenics Pharmaceuticals LLP - cPanel Apache Configuration
+
+# Set Directory Index (Serve index.php first, fallback to index.html)
+DirectoryIndex index.php index.html
+
+# Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+</IfModule>
+
+# Set correct MIME types for PHP execution
+<IfModule mod_mime.c>
+    AddType application/x-httpd-php .php .php5 .php7 .php8
+</IfModule>

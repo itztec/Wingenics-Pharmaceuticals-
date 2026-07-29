@@ -1,0 +1,89 @@
+/**
+ * Wingenics Admin Data Manager for Static Netlify Site
+ * Handles reading from data/products.json and syncing with LocalStorage
+ */
+
+const AdminStore = {
+    STORAGE_KEY: 'wingenics_products_v1',
+
+    async getProducts() {
+        const stored = localStorage.getItem(this.STORAGE_KEY);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch (e) {
+                console.error('Failed to parse local stored products', e);
+            }
+        }
+
+        // Fetch from JSON file if no LocalStorage exists
+        try {
+            const res = await fetch('data/products.json');
+            if (res.ok) {
+                const data = await res.json();
+                localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+                return data;
+            }
+        } catch (e) {
+            console.error('Error loading products.json', e);
+        }
+
+        return [];
+    },
+
+    saveProducts(products) {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(products));
+    },
+
+    async getProductById(id) {
+        const products = await this.getProducts();
+        return products.find(p => p.id === id) || null;
+    },
+
+    async addProduct(productData) {
+        const products = await this.getProducts();
+        const newProduct = {
+            id: 'med_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100),
+            name: productData.name || 'New Medicine',
+            company: productData.company || 'Wingenics Pharmaceuticals LLP',
+            category: productData.category || 'General Healthcare',
+            image: productData.image || 'assets/images/paracetamol.png',
+            composition: productData.composition || '',
+            short_desc: productData.short_desc || productData.description || '',
+            description: productData.description || '',
+            uses: productData.uses || productData.benefits || '',
+            benefits: productData.benefits || '',
+            storage: productData.storage || 'Usage: As Directed by a Physician. Storage: Store below 30°C in a dry place.',
+            packing: productData.packing || 'Standard Blister Pack',
+            mrp: productData.mrp || '0.00',
+            availability: productData.availability || 'In Stock',
+            whatsapp: '917478500583',
+            created_at: new Date().toISOString().split('T')[0]
+        };
+
+        products.unshift(newProduct);
+        this.saveProducts(products);
+        return newProduct;
+    },
+
+    async updateProduct(id, productData) {
+        const products = await this.getProducts();
+        const index = products.findIndex(p => p.id === id);
+        if (index === -1) return false;
+
+        products[index] = {
+            ...products[index],
+            ...productData
+        };
+
+        this.saveProducts(products);
+        return true;
+    },
+
+    async deleteProduct(id) {
+        let products = await this.getProducts();
+        products = products.filter(p => p.id !== id);
+        this.saveProducts(products);
+        return true;
+    }
+};

@@ -1,0 +1,225 @@
+/**
+ * Wingenics Pharmaceuticals LLP - Admin Panel JavaScript
+ * Handlers: Sidebar toggle, Live Image Preview, Instant Table Search/Filter, Modals, Toast Alerts
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- Sidebar Mobile Toggle ---
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const adminSidebar = document.getElementById('adminSidebar');
+
+    if (sidebarToggle && adminSidebar) {
+        sidebarToggle.addEventListener('click', () => {
+            adminSidebar.classList.toggle('active');
+        });
+
+        // Close sidebar on clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992 && 
+                !adminSidebar.contains(e.target) && 
+                !sidebarToggle.contains(e.target)) {
+                adminSidebar.classList.remove('active');
+            }
+        });
+    }
+
+    // --- Dark Mode Theme Toggle ---
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('wingenics_theme');
+
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.body.classList.add('dark-theme');
+        updateThemeIcon(true);
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-theme');
+            localStorage.setItem('wingenics_theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+        });
+    }
+
+    function updateThemeIcon(isDark) {
+        if (!themeToggle) return;
+        const icon = themeToggle.querySelector('i');
+        if (icon) {
+            icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            themeToggle.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        }
+    }
+
+    // --- Live Image Upload Preview ---
+    const imageInput = document.getElementById('productImageInput');
+    const imagePreview = document.getElementById('imagePreview');
+
+    if (imageInput && imagePreview) {
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('File size exceeds 2MB limit!');
+                    this.value = ''; // Reset input
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+
+    // --- Table Instant Search & Category Filter ---
+    const adminSearchInput = document.getElementById('adminSearchInput');
+    const adminCategorySelect = document.getElementById('adminCategorySelect');
+    const adminTableBody = document.getElementById('adminTableBody');
+    const emptyStateContainer = document.getElementById('emptyStateContainer');
+
+    function filterAdminTable() {
+        if (!adminTableBody) return;
+
+        const query = adminSearchInput ? adminSearchInput.value.toLowerCase().trim() : '';
+        const selectedCat = adminCategorySelect ? adminCategorySelect.value.toLowerCase().trim() : 'all';
+        
+        const rows = adminTableBody.querySelectorAll('tr.product-row');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const searchData = row.dataset.search ? row.dataset.search.toLowerCase() : '';
+            const categoryData = row.dataset.category ? row.dataset.category.toLowerCase() : '';
+
+            const matchesSearch = query === '' || searchData.includes(query);
+            const matchesCat = selectedCat === 'all' || categoryData.includes(selectedCat);
+
+            if (matchesSearch && matchesCat) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        if (emptyStateContainer) {
+            if (visibleCount === 0 && rows.length > 0) {
+                emptyStateContainer.style.display = 'block';
+                if (adminTableBody.closest('.table-responsive')) {
+                    adminTableBody.closest('.table-responsive').style.display = 'none';
+                }
+            } else {
+                emptyStateContainer.style.display = 'none';
+                if (adminTableBody.closest('.table-responsive')) {
+                    adminTableBody.closest('.table-responsive').style.display = 'block';
+                }
+            }
+        }
+    }
+
+    if (adminSearchInput) {
+        adminSearchInput.addEventListener('input', filterAdminTable);
+    }
+    if (adminCategorySelect) {
+        adminCategorySelect.addEventListener('change', filterAdminTable);
+    }
+
+    // --- Product Details Modal ---
+    const viewModal = document.getElementById('viewProductModal');
+    const closeViewModalBtn = document.getElementById('closeViewModalBtn');
+
+    window.openViewModal = function(productData) {
+        if (!viewModal) return;
+
+        document.getElementById('viewModalImg').src = '../' + (productData.image || 'assets/images/paracetamol.png');
+        document.getElementById('viewModalName').textContent = productData.name || '';
+        document.getElementById('viewModalCompany').textContent = productData.company || 'Wingenics Pharmaceuticals LLP';
+        document.getElementById('viewModalCategory').textContent = productData.category || 'General';
+        document.getElementById('viewModalComposition').textContent = productData.composition || 'N/A';
+        document.getElementById('viewModalDescription').textContent = productData.description || 'N/A';
+        document.getElementById('viewModalUses').textContent = productData.uses || 'N/A';
+        document.getElementById('viewModalBenefits').textContent = productData.benefits || 'N/A';
+        document.getElementById('viewModalPacking').textContent = productData.packing || 'N/A';
+        document.getElementById('viewModalMrp').textContent = '₹' + (productData.mrp || '0.00');
+        document.getElementById('viewModalCreated').textContent = productData.created_at || dateToday();
+
+        const availBadge = document.getElementById('viewModalAvailability');
+        if (availBadge) {
+            if (productData.availability === 'Out of Stock') {
+                availBadge.className = 'badge-admin badge-danger';
+                availBadge.textContent = 'Out of Stock';
+            } else {
+                availBadge.className = 'badge-admin badge-success';
+                availBadge.textContent = 'In Stock';
+            }
+        }
+
+        viewModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+
+    if (closeViewModalBtn) {
+        closeViewModalBtn.addEventListener('click', () => {
+            if (viewModal) {
+                viewModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+
+    // --- Delete Confirmation Modal ---
+    const deleteModal = document.getElementById('deleteConfirmModal');
+    const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+    const confirmDeleteLink = document.getElementById('confirmDeleteLink');
+
+    window.openDeleteModal = function(id, name) {
+        if (!deleteModal) return;
+
+        document.getElementById('deleteItemName').textContent = name;
+        if (confirmDeleteLink) {
+            confirmDeleteLink.href = 'products.php?action=delete&id=' + encodeURIComponent(id);
+        }
+
+        deleteModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+
+    if (cancelDeleteBtn) {
+        cancelDeleteBtn.addEventListener('click', () => {
+            if (deleteModal) {
+                deleteModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+
+    // Close modals on clicking overlay or pressing Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (viewModal && viewModal.classList.contains('active')) {
+                viewModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            if (deleteModal && deleteModal.classList.contains('active')) {
+                deleteModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    });
+
+    // Auto-dismiss alert toasts
+    const toastAlert = document.querySelector('.toast-alert');
+    if (toastAlert) {
+        setTimeout(() => {
+            toastAlert.style.opacity = '0';
+            toastAlert.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => toastAlert.remove(), 500);
+        }, 4000);
+    }
+
+    function dateToday() {
+        return new Date().toISOString().split('T')[0];
+    }
+});

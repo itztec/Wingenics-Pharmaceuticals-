@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the full range of high quality WHO-GMP certified medicines manufactured and distributed by Wingenics Pharmaceuticals LLP.">
+    <title>All Products | Wingenics Pharmaceuticals LLP</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, #1B4D2E 0%, #2E7D32 100%);
+            color: #ffffff;
+            padding: 4rem 0 3.5rem;
+            text-align: center;
+        }
+        .page-banner-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .page-banner-sub {
+            font-size: 1.1rem;
+            color: #E2E8F0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .filter-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+            background: #ffffff;
+            padding: 1.25rem 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+        .search-box {
+            position: relative;
+            flex-grow: 1;
+            max-width: 380px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .search-box input:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+        }
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        .category-pills {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .cat-pill {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .cat-pill:hover, .cat-pill.active {
+            background-color: var(--primary-green);
+            color: #ffffff;
+            border-color: var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="nav-brand">
+                <img src="assets/logo.png" alt="Wingenics Pharmaceuticals LLP Logo" class="nav-logo">
+                <div class="brand-text">
+                    <span class="brand-name">Wingenics</span>
+                    <span class="brand-tagline-sub">Pharmaceuticals LLP</span>
+                </div>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html#home" class="nav-link">Home</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="products.html" class="nav-link active">Products</a></li>
+                    <li><a href="index.html#why-us" class="nav-link">Why Us</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Switch to Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1 class="page-banner-title">Our Pharmaceutical Products</h1>
+            <p class="page-banner-sub">Explore our extensive range of WHO-GMP certified high quality formulations.</p>
+        </div>
+    </section>
+
+    <!-- Main Products Listing -->
+    <main class="section products">
+        <div class="container">
+            <!-- Filter & Search Controls -->
+            <div class="filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search medicine by name or composition...">
+                </div>
+                
+                <div class="category-pills" id="categoryPills">
+                    <button class="cat-pill active" data-cat="all">All Medicines</button>
+                    <button class="cat-pill" data-cat="Antibiotic">Antibiotics</button>
+                    <button class="cat-pill" data-cat="Analgesic">Analgesics</button>
+                    <button class="cat-pill" data-cat="Anti-Ulcerative">Anti-Ulcerative</button>
+                    <button class="cat-pill" data-cat="Supplement">Supplements</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsContainer">
+                                <div class="product-card" data-name="paracetamol 650 paracetamol 650mg analgesic & antipyretic" data-category="Analgesic &amp; Antipyretic">
+                    <div class="product-img-box">
+                        <img src="assets/images/paracetamol.png" alt="Paracetamol 650" class="product-img">
+                        <span class="product-badge">Analgesic &amp; Antipyretic</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Paracetamol 650</h3>
+                        <p class="product-short-desc">High-efficiency antipyretic &amp; pain reliever for fever and mild to moderate pain relief.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med1" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="product-card" data-name="amoxicillin 500 amoxicillin trihydrate 500mg antibiotic" data-category="Antibiotic">
+                    <div class="product-img-box">
+                        <img src="assets/images/amoxicillin.png" alt="Amoxicillin 500" class="product-img">
+                        <span class="product-badge">Antibiotic</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Amoxicillin 500</h3>
+                        <p class="product-short-desc">Broad-spectrum penicillin antibiotic for bacterial infections of respiratory tract and skin.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med2" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="product-card" data-name="azithromycin 500 azithromycin dihydrate 500mg antibiotic" data-category="Antibiotic">
+                    <div class="product-img-box">
+                        <img src="assets/images/azithromycin.png" alt="Azithromycin 500" class="product-img">
+                        <span class="product-badge">Antibiotic</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Azithromycin 500</h3>
+                        <p class="product-short-desc">Macrolide antibiotic effective against respiratory, skin, and throat bacterial infections.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med3" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="product-card" data-name="pantoprazole 40 pantoprazole sodium 40mg anti-ulcerative / ppi" data-category="Anti-Ulcerative / PPI">
+                    <div class="product-img-box">
+                        <img src="assets/images/pantoprazole.png" alt="Pantoprazole 40" class="product-img">
+                        <span class="product-badge">Anti-Ulcerative / PPI</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Pantoprazole 40</h3>
+                        <p class="product-short-desc">Proton pump inhibitor for fast relief from acid reflux, GERD, and hyperacidity.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med4" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="product-card" data-name="cefixime 200 cefixime trihydrate 200mg antibiotic" data-category="Antibiotic">
+                    <div class="product-img-box">
+                        <img src="assets/images/cefixime.png" alt="Cefixime 200" class="product-img">
+                        <span class="product-badge">Antibiotic</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Cefixime 200</h3>
+                        <p class="product-short-desc">3rd generation cephalosporin antibiotic for urinary, respiratory &amp; typhoid treatment.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med5" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="product-card" data-name="vitamin c plus vitamin c 500mg + zinc 10mg multivitamin & immunity" data-category="Multivitamin &amp; Immunity">
+                    <div class="product-img-box">
+                        <img src="assets/images/paracetamol.png" alt="Vitamin C Plus" class="product-img">
+                        <span class="product-badge">Multivitamin &amp; Immunity</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Vitamin C Plus</h3>
+                        <p class="product-short-desc">Powerful antioxidant &amp; immune booster for daily health and cellular vitality.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med6" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="product-card" data-name="iron plus syrup ferric ammonium citrate + folic acid + vitamin b12 haematinic / tonic" data-category="Haematinic / Tonic">
+                    <div class="product-img-box">
+                        <img src="assets/images/amoxicillin.png" alt="Iron Plus Syrup" class="product-img">
+                        <span class="product-badge">Haematinic / Tonic</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Iron Plus Syrup</h3>
+                        <p class="product-short-desc">Comprehensive iron &amp; folic acid tonic to combat anemia and raise hemoglobin.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med7" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="product-card" data-name="calcium max calcium carbonate 1250mg + vitamin d3 250 iu bone health supplement" data-category="Bone Health Supplement">
+                    <div class="product-img-box">
+                        <img src="assets/images/azithromycin.png" alt="Calcium Max" class="product-img">
+                        <span class="product-badge">Bone Health Supplement</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Calcium Max</h3>
+                        <p class="product-short-desc">Premium calcium &amp; Vitamin D3 formula for maximum bone density and joint strength.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med8" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="product-card" data-name="cough relief dx dextromethorphan hbr 10mg + chlorpheniramine 2mg + phenylephrine 5mg cough & cold formula" data-category="Cough &amp; Cold Formula">
+                    <div class="product-img-box">
+                        <img src="assets/images/pantoprazole.png" alt="Cough Relief DX" class="product-img">
+                        <span class="product-badge">Cough &amp; Cold Formula</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Cough Relief DX</h3>
+                        <p class="product-short-desc">Non-drowsy triple-action cough syrup for dry cough, throat tickle &amp; congestion.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med9" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="product-card" data-name="protein plus powder whey protein concentrate + essential amino acids + 24 vitamins nutritional supplement" data-category="Nutritional Supplement">
+                    <div class="product-img-box">
+                        <img src="assets/images/cefixime.png" alt="Protein Plus Powder" class="product-img">
+                        <span class="product-badge">Nutritional Supplement</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-company">Wingenics Pharmaceuticals LLP</span>
+                        <h3 class="product-name">Protein Plus Powder</h3>
+                        <p class="product-short-desc">High-protein nutritional health drink powder for vitality and muscle strength.</p>
+                        
+                        <div class="product-actions">
+                            <a href="product-detail.html?id=med10" class="btn btn-outline-purple btn-sm" style="width: 100%; text-align: center;">
+                                <i class="fas fa-circle-info"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="assets/logo.png" alt="Wingenics Logo" class="footer-logo">
+                    <div class="footer-brand-name">Wingenics Pharmaceuticals LLP</div>
+                    <p class="footer-desc">
+                        Dedicated to advancing pharmaceutical excellence, delivering safe formulations, and fostering healthier communities worldwide.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="products.html">Medicine Range</a></li>
+                        <li><a href="index.html#why-us">Why Choose Us</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Contact Info</h3>
+                    <div class="footer-contact-list">
+                        <div class="footer-contact-item">
+                            <i class="fas fa-location-dot"></i>
+                            <a href="https://maps.app.goo.gl/LDkuUshqYezv96dXA" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">82/1/A, Naskar Para Road, Putiary, Kolkata - 700041</a>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+917478500583" style="color: inherit;">+91 74785 00583</a>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:wingenicspharma@gmail.com" style="color: inherit;">wingenicspharma@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Wingenics Pharmaceuticals LLP. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Live Filter & Search Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const catPills = document.querySelectorAll('.cat-pill');
+            const productCards = document.querySelectorAll('.product-card');
+
+            let activeCat = 'all';
+
+            function filterProducts() {
+                const query = searchInput.value.toLowerCase().trim();
+                
+                productCards.forEach(card => {
+                    const cardData = card.dataset.name || '';
+                    const cardCat = card.dataset.category || '';
+                    
+                    const matchesSearch = query === '' || cardData.includes(query);
+                    const matchesCat = activeCat === 'all' || cardCat.toLowerCase().includes(activeCat.toLowerCase());
+
+                    if (matchesSearch && matchesCat) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', filterProducts);
+            }
+
+            catPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    catPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    activeCat = pill.dataset.cat;
+                    filterProducts();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
